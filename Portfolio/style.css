@@ -1,0 +1,445 @@
+body {
+    margin: 0;
+    padding-top: 65px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    
+}
+
+/* Estrutura base */
+section {
+    width: 100%;
+    padding: 80px 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* HEADER */
+header {
+    width: 100%;
+    background: rgba(248, 151, 151, 0.95);
+    backdrop-filter: blur(0px);
+    border-bottom: 1px solid #ececec;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: all 0.4s ease;
+}
+
+header.scrolled {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+header.scrolled .header-container {
+    padding: 10px 60px;
+}
+
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 22px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: padding 0.4s ease;
+}
+
+
+.logo {
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: #111;
+}
+
+.header-center {
+    font-size: 25px;
+    letter-spacing: 3px;
+    font-weight: 500;
+    color: #000000;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: font-size 0.3s ease;
+}
+
+header.scrolled .header-center {
+    font-size: 11px;
+}
+
+
+
+nav a {
+    text-decoration: none;
+    color: #555;
+    margin-left: 35px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #111;
+}
+
+/* HERO */
+.hero {
+    height: 75vh;
+    display: flex;
+    align-items: center;
+}
+
+.carousel {
+    width: 100%;
+    height: 450px;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.slide {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: none;
+}
+
+.slide.active {
+    display: block;
+}
+
+/* SOBRE */
+.sobre {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+.sobre .texto {
+    flex: 1;
+}
+
+.sobre .imagem img {
+    width: 350px;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+/* PROJETOS */
+.grid-projetos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 120px;
+    margin-top: 120px;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.card-text {
+    margin-top: 10px;
+}
+
+/* INSTITUCIONAL */
+.institucional {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+.torre img {
+    width: 300px;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 200px;
+}
+
+.logos img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+/* CURSOR EFFECT */
+.cursor-effect {
+    position: fixed;
+    width: 0px;
+    height: 25px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: white;
+    mix-blend-mode: difference;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    transition: 
+        width 0.2s ease,
+        height 0.2s ease,
+        background 0.2s ease,
+        border 0.2s ease;
+}
+
+/* Quando estiver sobre botão */
+.cursor-effect.active {
+    width: 65px;
+    height: 25px;
+    border-radius: 30px;
+    background: transparent;
+    border: 2px solid white;
+    mix-blend-mode: difference;
+}
+
+.magnetic {
+    display: inline-block;
+    transition: transform 0.2s ease-out;
+}
+
+.page-hero {
+    padding-top: 120px;
+    padding-bottom: 60px;
+}
+
+.page-hero h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #777;
+    letter-spacing: 1px;
+}
+
+/* SOBRE */
+.page-content {
+    display: flex;
+    gap: 80px;
+    align-items: center;
+}
+
+.image-block img {
+    width: 350px;
+    border-radius: 20px;
+}
+
+/* PROJETOS */
+.projetos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+}
+
+.project-item img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+/* CONTATO */
+.contato-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 80px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 350px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.contact-form button {
+    padding: 12px;
+    border: none;
+    background: #111;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+body {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+body.fade-in {
+    opacity: 1;
+}
+
+/* HERO como base relativa */
+.hero {
+    position: relative;
+    height: 75vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* LETREIRO */
+/* HERO */
+.home-hero {
+    height: 70vh;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 80px;
+}
+
+.home-content {
+    text-align: center;
+}
+
+.home-title {
+    font-size: 72px;
+    margin: 0;
+}
+
+.home-subtitle {
+    font-size: 18px;
+    letter-spacing: 4px;
+    color: #777;
+    margin-top: 15px;
+}
+
+/* DIVISOR COM LETREIRO */
+.marquee-divider {
+    width: 100%;
+    overflow: hidden;
+    padding: 30px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.marquee-row {
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.marquee-content {
+    display: inline-block;
+    font-size: 90px;
+    font-weight: 700;
+    color: rgba(0,0,0,0.05);
+    will-change: transform;
+    padding: 10px 0;
+}
+
+
+
+/* Carrossel fica na frente */
+.carousel {
+    position: relative;
+    z-index: 2;
+}
+
+/* HOME HERO */
+.home-hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.home-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.home-title {
+    font-size: 72px;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+.home-subtitle {
+    font-size: 18px;
+    letter-spacing: 4px;
+    color: #777;
+    margin-top: 15px;
+}
+
+/* Letreiro já existente funciona aqui */
+
+
+/*GALERIA HORIZONTAL */
+
+.horizontal-section {
+    position: relative;
+    height: 300vh; /* controla duração da animação */
+}
+
+.horizontal-wrapper {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.horizontal-track {
+    display: flex;
+    gap: 120px;
+    padding: 0 10%;
+    will-change: transform;
+}
+
+.panel {
+    min-width: 60vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.panel img {
+    width: 100%;
+    border-radius: 20px;
+    object-fit: cover;
+}
+
+.text {
+    max-width: 500px;
+    text-align: center;
+}
+
+.text.top {
+    margin-bottom: 30px;
+}
+
+.text.bottom {
+    margin-top: 30px;
+}
+
+body {
+    transition: background-color 0.8s ease;
+}
